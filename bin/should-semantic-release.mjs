@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { shouldSemanticReleaseCLI } from "../lib/cli.js";
+import { shouldSemanticReleaseCLI } from "../dist/cli.js";
 
 try {
 	// undefined means help or an args error was printed (and exitCode set).

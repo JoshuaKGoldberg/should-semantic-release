@@ -1,7 +1,7 @@
 import { parseStandardArgv } from "parse-standard-args";
 import { z } from "zod";
 
-import { shouldSemanticRelease } from "./shouldSemanticRelease.js";
+import { shouldSemanticRelease } from "./shouldSemanticRelease.ts";
 
 const settings = {
 	description:
