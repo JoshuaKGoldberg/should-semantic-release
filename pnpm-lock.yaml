@@ -185,12 +185,15 @@ importers:
 
   .:
     dependencies:
-      '@pkgjs/parseargs':
-        specifier: ^0.11.0
-        version: 0.11.0
       conventional-commits-parser:
         specifier: ^6.2.1
         version: 6.4.0
+      parse-standard-args:
+        specifier: ^0.6.0
+        version: 0.6.0
+      zod:
+        specifier: ^4.2.0
+        version: 4.6.7
     devDependencies:
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 4.8.1
@@ -207,9 +210,6 @@ importers:
       '@types/node':
         specifier: 26.6.2
         version: 26.6.2
-      '@types/pkgjs__parseargs':
-        specifier: 0.10.3
-        version: 0.10.3
       '@vitest/coverage-v8':
         specifier: 5.1.0
         version: 5.1.0(vitest@5.1.0)
@@ -1321,10 +1321,6 @@ packages:
     resolution: {integrity: sha512-oeQJs1aa8Ghke8JIK9yuq/+KjMiaYeDZ38jx7MhkXncXlUKjqQ3wEm2X3qCKyjo+ZZofZj+WsEEiqkTtRuE2xQ==}
     engines: {node: ^20.9.0 || >=22.0.0, npm: '>=10.8.2'}
 
-  '@pkgjs/parseargs@0.11.0':
-    resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
-    engines: {node: '>=14'}
-
   '@pkgr/core@0.2.10':
     resolution: {integrity: sha512-x6fFWCeak8aCGfqZfe6CXYt5xVjxe9Os1cIPmVRcToInKLjhJkRVXvJ/L3/1KxFkjDQdbZV/YsuLKqa8t/xKpA==}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
@@ -1681,9 +1677,6 @@ packages:
 
   '@types/parse-path@7.0.3':
     resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
-
-  '@types/pkgjs__parseargs@0.10.3':
-    resolution: {integrity: sha512-LTPaoYudJDCmo6am9DaX822/Hhz75Ae3c1qh4D5BiVNHWkseTggAxy96qAOdfUaxkSPbFjpkUTm228VGNUwSsQ==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -3553,6 +3546,10 @@ packages:
       '@clack/prompts':
         optional: true
 
+  parse-standard-args@0.6.0:
+    resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
+    engines: {node: '>=18.7.0'}
+
   parse-statements@1.0.11:
     resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
 
@@ -5413,8 +5410,6 @@ snapshots:
 
   '@phun-ky/typeof@2.0.3': {}
 
-  '@pkgjs/parseargs@0.11.0': {}
-
   '@pkgr/core@0.2.10': {}
 
   '@pkgr/core@0.3.6': {}
@@ -5649,8 +5644,6 @@ snapshots:
   '@types/normalize-package-data@2.4.4': {}
 
   '@types/parse-path@7.0.3': {}
-
-  '@types/pkgjs__parseargs@0.10.3': {}
 
   '@types/unist@3.0.3': {}
 
@@ -5895,10 +5888,10 @@ snapshots:
     dependencies:
       '@octokit/types': 18.0.0
 
-  bingo-stratum@0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2)(zod@4.6.7):
+  bingo-stratum@0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
       all-properties-lazy: 0.1.1
-      bingo: 0.16.2
+      bingo: 0.16.2(zod@4.6.7)
       bingo-fs: 0.8.0
       bingo-systems: 0.9.1
       cached-factory: 0.3.0
@@ -5915,7 +5908,7 @@ snapshots:
       get-github-auth-token: 0.2.1
       octokit: 5.0.7
 
-  bingo@0.16.2:
+  bingo@0.16.2(zod@4.6.7):
     dependencies:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.1
@@ -5933,6 +5926,7 @@ snapshots:
       read-pkg: 10.1.0
       slugify: 1.6.9
       without-undefined-properties: 0.1.3
+    optionalDependencies:
       zod: 4.6.7
 
   boolbase@1.0.0: {}
@@ -6132,9 +6126,9 @@ snapshots:
       '@prettier/sync': 0.6.1(prettier@3.10.1)
       '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
       all-contributors-types: 0.1.0
-      bingo: 0.16.2
+      bingo: 0.16.2(zod@4.6.7)
       bingo-fs: 0.8.0
-      bingo-stratum: 0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2)(zod@4.6.7)
+      bingo-stratum: 0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
       cached-factory: 0.3.0
       cspell-populate-words: 0.3.1
       execa: 10.2.1
@@ -6142,9 +6136,9 @@ snapshots:
       github-default-labels: 0.1.2
       html-to-text: 10.0.1
       image-size: 2.3.0
-      input-from-file: 0.8.0(bingo@0.16.2)
-      input-from-file-json: 0.7.0(bingo@0.16.2)
-      input-from-script: 0.8.0(bingo@0.16.2)
+      input-from-file: 0.8.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
+      input-from-file-json: 0.7.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
+      input-from-script: 0.8.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
       js-yaml: 5.6.0
       json5: 2.2.3
       lazy-value: 3.0.0
@@ -6996,20 +6990,23 @@ snapshots:
 
   ini@6.0.0: {}
 
-  input-from-file-json@0.7.0(bingo@0.16.2):
+  input-from-file-json@0.7.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.16.2
-      input-from-file: 0.8.0(bingo@0.16.2)
+      bingo: 0.16.2(zod@4.6.7)
+      input-from-file: 0.8.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
+    optionalDependencies:
       zod: 4.6.7
 
-  input-from-file@0.8.0(bingo@0.16.2):
+  input-from-file@0.8.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.16.2
+      bingo: 0.16.2(zod@4.6.7)
+    optionalDependencies:
       zod: 4.6.7
 
-  input-from-script@0.8.0(bingo@0.16.2):
+  input-from-script@0.8.0(bingo@0.16.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.16.2
+      bingo: 0.16.2(zod@4.6.7)
+    optionalDependencies:
       zod: 4.6.7
 
   ip-address@10.7.7: {}
@@ -7881,6 +7878,10 @@ snapshots:
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
       '@clack/prompts': 1.9.0
+
+  parse-standard-args@0.6.0:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
 
   parse-statements@1.0.11: {}
 
