@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.3.6...0.4.0) (2026-12-19)
+
+### Features
+
+- use parse-standard-args for CLI parsing ([#953](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/953)) ([66e8bf5](https://github.com/JoshuaKGoldberg/should-semantic-release/commit/66e8bf5fa1b9945bc3a362d2f9aead3bc3c58168)), closes [#952](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/952)
+
 ## [0.3.6](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.3.5...0.3.6) (2026-11-24)
 
 ### Bug Fixes
