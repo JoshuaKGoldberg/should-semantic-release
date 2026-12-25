@@ -1,18 +1,42 @@
-import { parseArgs } from "@pkgjs/parseargs";
+import { parseStandardArgv } from "parse-standard-args";
+import { z } from "zod";
 
-import { shouldSemanticRelease } from "./shouldSemanticRelease.js";
+import { shouldSemanticRelease } from "./shouldSemanticRelease.ts";
 
+const settings = {
+	description:
+		"Checks whether a semantic release should be run for a repository.",
+	footer: "Exits with code 1 if a release should not be run.",
+	name: "should-semantic-release",
+	options: z.object({
+		verbose: z
+			.boolean()
+			.default(false)
+			.describe("Whether to log debug information to the console")
+			.meta({ short: "v" }),
+	}),
+	strict: false,
+};
+
+/**
+ * Runs should-semantic-release with command-line args.
+ * @param args Raw command-line args, such as `process.argv.slice(2)`.
+ * @returns Whether a release should be run, or undefined if help or an
+ * args error was printed instead.
+ */
 export async function shouldSemanticReleaseCLI(args: string[]) {
-	const { values } = parseArgs({
-		args,
-		options: {
-			verbose: { short: "v", type: "boolean" },
-		},
-		strict: false,
-		tokens: true,
-	});
+	const parsed = parseStandardArgv(args, settings);
 
-	return await shouldSemanticRelease({
-		verbose: !!values.verbose,
-	});
+	if (parsed.type === "error") {
+		console.error(parsed.text);
+		process.exitCode = 1;
+		return undefined;
+	}
+
+	if (parsed.type !== "values") {
+		console.log(parsed.text);
+		return undefined;
+	}
+
+	return await shouldSemanticRelease({ verbose: parsed.values.verbose });
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { getCommitMeaning } from "./getCommitMeaning.js";
+import { getCommitMeaning } from "./getCommitMeaning.ts";
 
-describe("getCommitMeaning", () => {
+describe(getCommitMeaning, () => {
 	it.each([
 		["chore", { type: undefined }],
 		["chore: deps", { type: "chore" }],
@@ -14,6 +14,8 @@ describe("getCommitMeaning", () => {
 		["feat: bump", "meaningful"],
 		["feat: bump version to 1.2.3", "meaningful"],
 		["feat: message", "meaningful"],
+		["feat(scope): message", "meaningful"],
+		["feat(scope1, scope2): message", "meaningful"],
 		["fix", { type: undefined }],
 		["fix: bump", "meaningful"],
 		["fix: bump version to 1.2.3", "meaningful"],
@@ -34,6 +36,9 @@ describe("getCommitMeaning", () => {
 		["v1.23.456", "release"],
 		["12.345.6789", "release"],
 		["v12.345.6789", "release"],
+		["chore(deps): bump dependency abc", { type: "chore" }],
+		["chore(deps): update dependency abc", { type: "chore" }],
+		["chore(deps): update dependency abc to v1.2.3", { type: "chore" }],
 		["chore: release", "release"],
 		["chore: release 1.2.3", "release"],
 		["chore: release v1.2.3", "release"],
@@ -87,7 +92,7 @@ describe("getCommitMeaning", () => {
 			"BREAKING-CHANGE (major): line starts with something like BREAKING-CHANGE and has modifier",
 			"meaningful",
 		],
-	])("returns %j for %s", (input, expected) => {
+	])("for %j returns %s", (input, expected) => {
 		expect(getCommitMeaning(input)).toEqual(expected);
 	});
 });

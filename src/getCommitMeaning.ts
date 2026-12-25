@@ -1,19 +1,24 @@
-import conventionalCommitsParser from "conventional-commits-parser";
+import { CommitParser } from "conventional-commits-parser";
 
 const alwaysMeaningfulTypes = new Set(["feat", "fix", "perf"]);
 
 const alwaysIgnoredTypes = new Set(["docs", "refactor", "style", "test"]);
 
-const releaseCommitTester =
-	/^(?:chore(?:\(.*\))?:?)?\s*release|v?\d+\.\d+\.\d+/;
+const releaseCommitTesters = [
+	/^(?:chore(?:\(.*\))?:?)?\s*release\b/i,
+	/^v?\d+\.\d+\.\d+?\.?/,
+];
+
+const parser = new CommitParser({
+	breakingHeaderPattern: /^(\w*)(?:\((.*)\))?!: (.*)$/,
+	headerPattern: /^(\w*)(?:\(([\w$.\-*, ]*)\))?: (.*)$/,
+});
 
 export function getCommitMeaning(message: string) {
 	// Some types are always meaningful or ignored, regardless of potentially release-like messages
-	const { header, notes, type } = conventionalCommitsParser.sync(message, {
-		breakingHeaderPattern: /^(\w*)(?:\((.*)\))?!: (.*)$/,
-	});
+	const { header, notes, type } = parser.parse(message);
 	if (
-		notes.some((note) => note.title.match(/^BREAKING[ -]CHANGE$/)) ||
+		notes.some((note) => /^BREAKING[ -]CHANGE$/.exec(note.title)) ||
 		header?.match(/^BREAKING[ -]CHANGE(?: \([^)]+\))?:/)
 	) {
 		return "meaningful";
@@ -30,7 +35,7 @@ export function getCommitMeaning(message: string) {
 	}
 
 	// If we've hit a release commit, we know we don't need to release
-	if (releaseCommitTester.test(message)) {
+	if (releaseCommitTesters.some((regex) => regex.test(message))) {
 		return "release";
 	}
 
