@@ -33,7 +33,7 @@
 		"tsc": "tsc"
 	},
 	"dependencies": {
-		"conventional-commits-parser": "^6.2.1",
+		"conventional-commits-parser": "^7.0.0",
 		"parse-standard-args": "^0.7.0",
 		"zod": "^4.2.0"
 	},
