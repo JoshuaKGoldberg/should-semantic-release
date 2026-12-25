@@ -189,8 +189,8 @@ importers:
         specifier: ^6.2.1
         version: 6.4.0
       parse-standard-args:
-        specifier: ^0.6.0
-        version: 0.6.0
+        specifier: ^0.7.0
+        version: 0.7.0
       zod:
         specifier: ^4.2.0
         version: 4.6.7
@@ -3432,6 +3432,10 @@ packages:
 
   parse-standard-args@0.6.0:
     resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
+    engines: {node: '>=18.7.0'}
+
+  parse-standard-args@0.7.0:
+    resolution: {integrity: sha512-I5UrmrRg3xjvHrQDGlDM8iwV8+azmQYOK4+Bx5Kw8TRLHb1KBR8hTRWdhb2yk3qk3uHTVebQKvulvN+GN8U3qA==}
     engines: {node: '>=18.7.0'}
 
   parse-statements@1.0.11:
@@ -7557,6 +7561,10 @@ snapshots:
       protocols: 2.0.3
 
   parse-standard-args@0.6.0:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+
+  parse-standard-args@0.7.0:
     dependencies:
       '@standard-schema/spec': 1.1.0
 
