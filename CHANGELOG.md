@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.1](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.4.0...0.4.1) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** update dependency parse-standard-args to ^0.7.0 ([#1012](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/1012)) ([b9adb12](https://github.com/JoshuaKGoldberg/should-semantic-release/commit/b9adb125eff09b95a1bac8f38c3a978df2144b41))
+
 ## [0.4.0](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.3.6...0.4.0) (2026-12-19)
 
 ### Features
