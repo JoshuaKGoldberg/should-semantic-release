@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.1](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.5.0...0.5.1) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** update dependency conventional-commits-parser to v7 ([#964](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/964)) ([5af0076](https://github.com/JoshuaKGoldberg/should-semantic-release/commit/5af0076bbcc6732469c9a1563a6aba723129248e))
+
 ## [0.5.0](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.4.1...0.5.0) (2026-12-25)
 
 ### Features
