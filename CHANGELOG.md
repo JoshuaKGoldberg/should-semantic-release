@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.4.1...0.5.0) (2026-12-25)
+
+### Features
+
+- raise the minimum Node.js version to 22.22.2 ([#1015](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/1015)) ([ab7365c](https://github.com/JoshuaKGoldberg/should-semantic-release/commit/ab7365cc53ace9c7ab6de0e91bae6d292fc8b660)), closes [#1014](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/1014), references [#964](https://github.com/JoshuaKGoldberg/should-semantic-release/issues/964)
+
 ## [0.4.1](https://github.com/JoshuaKGoldberg/should-semantic-release/compare/0.4.0...0.4.1) (2026-12-25)
 
 ### Bug Fixes
